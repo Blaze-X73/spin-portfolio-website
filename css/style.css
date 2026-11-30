@@ -352,7 +352,6 @@ main {
   justify-content: space-between;
   padding: var(--body-padding);
   padding-bottom: 3.7rem;
-  flex-grow: 1;
   min-height: 100vh;
   text-align: center;
   background-position-y: 100%;
@@ -386,11 +385,19 @@ main {
 }
 
 .welcome h1 span img {
-  width: 0.9rem;
+  width: 0.7rem;
   position: absolute;
-  top: 0.42rem;
-  left: 0;
+  top: 18%;
+  left: 13%;
   animation: spin 1s linear infinite;
+}
+
+@media (max-width: 442px) {
+  .welcome h1 span img {
+  width: 0.54rem;
+  top: 18%;
+  left: 15%;
+}
 }
 
 @keyframes spin {
