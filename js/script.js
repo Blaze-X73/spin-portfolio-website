@@ -6,6 +6,12 @@ const navBar = document.querySelector(".navbar");
 const sideMenuBtn = document.querySelector("#side-menu-btn");
 const sideLinks = document.getElementsByClassName("side-links");
 
+const welcome = document.querySelector(".welcome");
+const observeds = document.querySelectorAll("#observeds");
+const origin = document.querySelector(".origin");
+const nature1 = document.querySelector("#nature1");
+const nature2 = document.querySelector("#nature2");
+
 menuBtn.addEventListener("click", () => {
   header.classList.toggle("expanded")
   sideBar.classList.toggle("expanded");
@@ -40,34 +46,37 @@ for (let i = 0; i < sideLinks.length; i++) {
   });
 }
 
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible")
+    }
+  })
+}, 
+{
+  threshold: 0.4
+})
+
 const goldenRatio = document.querySelector("#svg-2");
 const st0s = document.querySelectorAll(".st0");
 const st1s = document.querySelectorAll(".st1");
 const phiFormula = document.querySelector(".phi-formula")
 
+const formulaObserver = new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible-formula")
+    }
+  })
+}, 
 {
-  let lastScrollY = window.scrollY;
+  threshold: 0.25
+})
 
-  window.addEventListener("scroll", () => {
-    for (let i = 0; i < st0s.length; i++) {
-      const st0 = st0s[i];
-      if (window.scrollY >= 800) {
-        st0.classList.add("scrolled-to");
-      }
-    }
+st0s.forEach((st0) => formulaObserver.observe(st0));
+st1s.forEach((st1) => formulaObserver.observe(st1));
 
-    for (let i = 0; i < st1s.length; i++) {
-      const st1 = st1s[i];
-      if (window.scrollY >= 800) {
-        st1.classList.add("scrolled-to");
-      }
-    }
-    
-    let lastScrollY = window.scrollY;
 
-    if (window.scrollY >= 800) {
-      phiFormula.classList.add("scrolled-to")
-    }
-  });
-}
+observer.observe(welcome);
+observeds.forEach((observed) => observer.observe(observed)) 
 
